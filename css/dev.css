@@ -1,0 +1,9 @@
+/* ---------- Dev toggle: Web / Mobile preview ---------- */
+.devseg{display:flex;border:1px solid var(--border-strong)}
+.devseg button{height:var(--control-h-sm);padding-inline:var(--sp-04);background:var(--shell-field);color:var(--shell-text);border:0;cursor:pointer}
+.devseg button+button{border-inline-start:1px solid var(--border-strong)}
+.devseg button[aria-pressed=true]{background:#f4f4f4;color:#161616;font-weight:600}
+.stage{display:flex;flex-direction:column;align-items:center;gap:var(--sp-04);padding:var(--sp-06) var(--sp-05);min-height:calc(100vh - var(--shell-h))}
+.phoneframe{width:402px;max-width:100%;height:min(860px,calc(100vh - 110px));border:6px solid #161616;border-radius:36px;background:#161616;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.phoneframe iframe{width:100%;height:100%;border:0;display:block;background:var(--background)}
+@media(max-width:520px){.shell{height:auto;min-height:var(--shell-h);padding-block:var(--sp-03);flex-wrap:wrap}.shell .grow{display:none}.shell select{max-width:170px}}

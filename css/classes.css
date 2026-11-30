@@ -1,0 +1,57 @@
+/* Classes screen (admin + teacher). Mobile first. */
+.cl-bar{display:flex;align-items:flex-end;gap:var(--sp-04);flex-wrap:wrap;margin-bottom:var(--sp-04)}
+.cl-pick{margin:0;min-width:200px;position:relative}
+.cl-find{min-width:260px;flex:1 1 260px;max-width:420px;position:relative}
+.cl-find.has-x input,.cl-pick.has-x input{padding-inline-end:44px}
+.cl-pick.has-x{position:relative}
+.cl-x{position:absolute;inset-inline-end:2px;bottom:0;width:40px;height:var(--control-h-md,40px);display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--text-secondary);cursor:pointer;z-index:2}
+.cl-x:hover{color:var(--text-primary);background:var(--layer-hover)}
+.cl-x svg{width:18px;height:18px}
+.cl-dd{position:absolute;top:100%;inset-inline:0;z-index:30;margin:0;padding:0;list-style:none;max-height:260px;overflow-y:auto;background:var(--layer);border:1px solid var(--border-strong);border-top:0;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.cl-dd button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;color:inherit;padding:var(--sp-04) var(--sp-05);min-height:44px;cursor:pointer}
+.cl-dd button:hover,.cl-dd button:focus{background:var(--layer-hover);outline:0;box-shadow:inset 3px 0 0 var(--interactive)}
+.cl-dd .none{padding:var(--sp-04) var(--sp-05);color:var(--text-secondary)}
+/* the class / student bar stays on screen while the page scrolls */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cl-bar{position:sticky;top:0;z-index:12;background:var(--background);padding:var(--sp-03) 0;margin-bottom:var(--sp-04);border-bottom:1px solid var(--border-subtle)}
+.cl-bar .cl-back{align-self:flex-end;margin-bottom:6px}
+.cl-par{align-self:flex-end;margin-bottom:12px;color:var(--text-secondary);font-size:var(--fs-label);margin-inline-start:auto}
+.cl-note{margin:var(--sp-04) 0 var(--sp-05)}
+.cl-h{margin:var(--sp-06) 0 var(--sp-03)}
+.cl-list{display:flex;flex-direction:column;gap:1px}
+.cl-st{display:flex;align-items:center;gap:var(--sp-04);width:100%;min-height:60px;padding:var(--sp-03) var(--sp-04);background:var(--layer);border:0;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.cl-st:hover{background:var(--layer-hover)}
+.cl-st .nm{font-weight:600;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.cl-st .tags{display:flex;gap:var(--sp-02);flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.cl-st .go{flex:none;color:var(--text-secondary);display:flex}
+/* class timetable cells */
+.ts-gc.cl-ro{opacity:.75}
+.ts-gc.mine{border-inline-start:3px solid var(--interactive)}
+button.ts-gc.cl-go:hover{background:var(--layer-hover)}
+.at-lesson.mine{border-inline-start-color:var(--interactive)}
+.at-lesson:disabled{opacity:.8}
+.at-lesson:disabled:not(.mine){opacity:.6}
+/* a student's lessons when staff look at them: tappable, with the mark shown */
+[data-mk]{cursor:pointer}
+[data-mk]:hover{outline:2px solid var(--interactive);outline-offset:-2px}
+[data-mk]:focus-visible{outline:2px solid var(--interactive);outline-offset:-2px}
+.cl-m{display:inline-block;font-style:normal;font-size:11px;font-weight:600;padding:1px 8px;margin-top:4px;border-radius:10px;align-self:flex-start}
+.cl-m.p{background:var(--at-p-bg);color:var(--at-p)}
+.cl-m.l{background:var(--at-l-bg);color:#6b5400}
+.cl-m.a{background:var(--at-a-bg);color:#8a3800}
+.ts-ls .cl-m{margin-inline-start:var(--sp-03)}
+.ts-blk .cl-m{position:absolute;inset-block-end:4px;inset-inline-start:6px}
+.at-seg.big{width:100%}
+.at-seg.big button{flex:1;height:56px;font-size:15px}
+/* phone: one compact row (class | student | back icon) so the sticky bar stays small */
+body.embed .cl-bar{align-items:flex-end;flex-wrap:nowrap;gap:var(--sp-03);margin-inline:calc(var(--sp-04) * -1);padding-inline:var(--sp-04)}
+body.embed .cl-pick{min-width:0;flex:0 0 34%}
+body.embed .cl-pick:not(.cl-find){flex:1 1 150px;min-width:0}
+body.embed .cl-find{flex:1 1 auto;max-width:none;min-width:0}
+body.embed .cl-bar .btn{flex:none}
+body.embed .cl-bar .cl-back{align-self:flex-end;margin:0 0 4px;width:44px;height:44px;padding:0;justify-content:center}
+body.embed .cl-bar .cl-back .lbl,body.embed .cl-par{display:none}
+body.embed .cl-bar .btn.tert.sm:not(.cl-back){white-space:normal}
+body.embed .cl-st{flex-wrap:wrap}
+body.embed .cl-st .tags{justify-content:flex-start;flex-basis:100%;order:3}
+body.embed .cl-st .go{order:2;margin-inline-start:auto}
